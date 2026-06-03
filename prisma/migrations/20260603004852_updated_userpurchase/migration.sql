@@ -1,0 +1,25 @@
+/*
+  Warnings:
+
+  - You are about to drop the column `description` on the `UserPurchase` table. All the data in the column will be lost.
+  - Added the required column `credits` to the `UserPurchase` table without a default value. This is not possible if the table is not empty.
+  - Added the required column `name` to the `UserPurchase` table without a default value. This is not possible if the table is not empty.
+
+*/
+-- RedefineTables
+PRAGMA defer_foreign_keys=ON;
+PRAGMA foreign_keys=OFF;
+CREATE TABLE "new_UserPurchase" (
+    "id" TEXT NOT NULL PRIMARY KEY,
+    "userId" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "credits" INTEGER NOT NULL,
+    "amount" INTEGER NOT NULL,
+    "currency" TEXT NOT NULL,
+    "date" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO "new_UserPurchase" ("amount", "currency", "date", "id", "userId") SELECT "amount", "currency", "date", "id", "userId" FROM "UserPurchase";
+DROP TABLE "UserPurchase";
+ALTER TABLE "new_UserPurchase" RENAME TO "UserPurchase";
+PRAGMA foreign_keys=ON;
+PRAGMA defer_foreign_keys=OFF;
